@@ -1,0 +1,124 @@
+(() => {
+  // Optional explicit override (e.g. "your-username/The-Quintessential-Tutors").
+  // When left empty, the site automatically detects owner/repo on GitHub Pages.
+  const EXPLICIT_REPO = '';
+
+  function detectRepo() {
+    if (EXPLICIT_REPO) return EXPLICIT_REPO;
+    const host = window.location.hostname;
+    const parts = window.location.pathname.split('/').filter(Boolean);
+    if (host.endsWith('.github.io')) {
+      const owner = host.slice(0, -'.github.io'.length);
+      const repo = parts[0] || `${owner}.github.io`;
+      return `${owner}/${repo}`;
+    }
+    if (!host || host === 'localhost' || host === '127.0.0.1') {
+      const queryRepo = new URLSearchParams(window.location.search).get('repo');
+      if (queryRepo && /^[\w.-]+\/[\w.-]+$/.test(queryRepo)) return queryRepo;
+    }
+    return '';
+  }
+
+  function detectOS() {
+    const ua = (navigator.userAgentData?.platform || navigator.platform || navigator.userAgent || '').toLowerCase();
+    if (ua.includes('mac') || ua.includes('darwin')) return 'macos';
+    if (ua.includes('win')) return 'windows';
+    if (ua.includes('linux') || ua.includes('x11')) return 'linux';
+    return '';
+  }
+
+  function formatBytes(bytes) {
+    if (!Number.isFinite(bytes) || bytes <= 0) return '';
+    const mb = bytes / (1024 * 1024);
+    return mb >= 100 ? `${Math.round(mb)} MB` : `${mb.toFixed(1)} MB`;
+  }
+
+  // Highlight the visitor's current OS while keeping all three platforms side by side.
+  const detectedOS = detectOS();
+  if (detectedOS) {
+    const card = document.querySelector(`.os-card[data-os="${detectedOS}"]`);
+    if (card) {
+      card.classList.add('is-recommended');
+      const badge = card.querySelector('.os-badge');
+      if (badge) badge.hidden = false;
+    }
+  }
+
+  // Bind GitHub Releases URLs automatically.
+  const repo = detectRepo();
+  const releasesUrl = repo ? `https://github.com/${repo}/releases` : '';
+  const navReleases = document.getElementById('nav-releases-link');
+  const allReleases = document.getElementById('all-releases-link');
+  const versionEl = document.getElementById('release-version');
+  const installerLinks = document.querySelectorAll('[data-asset]');
+  if (releasesUrl && navReleases) navReleases.href = releasesUrl;
+  if (releasesUrl && allReleases) allReleases.href = releasesUrl;
+
+  function showInstaller(link, href, label) {
+    const details = link.querySelector('.btn-meta');
+    if (label && details) details.textContent = label;
+    if (href) {
+      link.href = href;
+      link.removeAttribute('aria-disabled');
+    }
+  }
+
+  async function hydrateLatestRelease() {
+    if (!repo) {
+      versionEl.textContent = 'Release status available on GitHub Pages';
+      return;
+    }
+    try {
+      const response = await fetch(`https://api.github.com/repos/${repo}/releases/latest`, {
+        headers: { Accept: 'application/vnd.github+json' },
+        signal: AbortSignal.timeout(8000),
+      });
+      if (response.status === 404) {
+        versionEl.textContent = 'No release published yet';
+        for (const link of installerLinks) showInstaller(link, '', 'Unavailable');
+        return;
+      }
+      if (!response.ok) throw new Error(`GitHub returned ${response.status}`);
+      const release = await response.json();
+      versionEl.textContent = release.tag_name || 'Latest release';
+      for (const link of installerLinks) {
+        const asset = release.assets.find(item => item.name === link.dataset.asset && item.state === 'uploaded');
+        if (!asset) {
+          showInstaller(link, '', 'Unavailable in this release');
+          continue;
+        }
+        const details = link.querySelector('.btn-meta').textContent;
+        const size = formatBytes(asset.size);
+        showInstaller(link, asset.browser_download_url, [details, size].filter(Boolean).join(' · '));
+      }
+    } catch {
+      versionEl.textContent = 'Check GitHub for the latest release';
+      for (const link of installerLinks) showInstaller(link, releasesUrl, 'Find on GitHub Releases');
+    }
+  }
+
+  void hydrateLatestRelease();
+
+  // Screenshot Lightbox
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const lightboxCaption = document.getElementById('lightbox-caption');
+  const lightboxClose = document.getElementById('lightbox-close');
+
+  document.querySelectorAll('.shot-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      if (!lightbox || !lightboxImg) return;
+      lightboxImg.src = trigger.dataset.full || trigger.querySelector('img')?.src || '';
+      lightboxImg.alt = trigger.querySelector('img')?.alt || '';
+      if (lightboxCaption) lightboxCaption.textContent = trigger.dataset.caption || '';
+      lightbox.showModal();
+    });
+  });
+
+  if (lightbox && lightboxClose) {
+    lightboxClose.addEventListener('click', () => lightbox.close());
+    lightbox.addEventListener('click', event => {
+      if (event.target === lightbox) lightbox.close();
+    });
+  }
+})();
