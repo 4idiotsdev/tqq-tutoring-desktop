@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src https://fduumufziwhrmfegpqzw.supabase.co; base-uri 'none'; form-action 'none'">
+  <meta name="tqq-auth-key" content="sb_publishable_mMudMum-6fa4n8AzQqfXAg_ES_sMSbE">
+  <title>Redeem Early Access — The Quintessential Tutors</title>
+  <link rel="icon" type="image/png" href="assets/app-icon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="redeem.css">
+  <script src="redeem.js" defer></script>
+</head>
+<body class="tqq-install">
+  <header class="site-nav">
+    <div class="site-wrap site-nav-inner">
+      <a href="./" class="site-brand">
+        <img src="assets/app-icon.png" alt="" width="30" height="30">
+        <span>The Quintessential Tutors</span>
+      </a>
+      <nav aria-label="Installer site">
+        <a href="./#download">Download</a>
+        <a href="./#install-guide">Install Guide</a>
+        <a href="./#api-setup">API Setup</a>
+      </nav>
+    </div>
+  </header>
+  <main class="site-wrap redeem-page">
+    <header class="section-heading">
+      <h1>Early Access</h1>
+      <p>Redeem the key you received, exchange a previously redeemed numeric key, or claim a launch giveaway key. Access follows your TQQ account.</p>
+    </header>
+    <p id="redeem-status" class="redeem-status" role="status" aria-live="polite" hidden></p>
+
+    <section id="redeem-sign-in" class="guide-card redeem-sign-in" aria-labelledby="sign-in-title">
+      <h2 id="sign-in-title">Sign in to your TQQ account</h2>
+      <p>Use the same account you use in the desktop app.</p>
+      <form id="redeem-login" method="post">
+        <label>Email address
+          <input name="email" type="email" autocomplete="username" maxlength="254" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" autocomplete="current-password" required>
+        </label>
+        <button class="btn-primary" type="submit">Sign in</button>
+      </form>
+      <button id="redeem-github" class="btn-secondary" type="button">Continue with GitHub</button>
+      <p class="guide-note">For email account setup or password recovery, use the sign-in screen in the desktop app.</p>
+    </section>
+
+    <section id="redeem-account" aria-label="Early Access options" hidden>
+      <div class="redeem-account-bar">
+        <p>Signed in as <strong id="redeem-email" dir="auto"></strong></p>
+        <button id="redeem-sign-out" class="btn-secondary" type="button">Sign out</button>
+      </div>
+      <div class="redeem-options">
+        <section class="guide-card redeem-card" aria-labelledby="redeem-key-title">
+          <h2 id="redeem-key-title">Redeem or exchange a key</h2>
+          <p>Enter your issued hyphenated key or the numeric key you already redeemed on this account.</p>
+          <form id="redeem-key-form" method="post">
+            <label>Early Access key
+              <input name="key" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="24" required>
+            </label>
+            <button class="btn-primary" type="submit">Redeem key</button>
+          </form>
+        </section>
+        <section class="guide-card redeem-card" aria-labelledby="giveaway-title">
+          <h2 id="giveaway-title">Launch key giveaway</h2>
+          <p>Claim a free key while the launch batch is available. Each account can claim once.</p>
+          <button id="redeem-launch" class="btn-primary" type="button">Claim a launch key</button>
+        </section>
+      </div>
+      <section id="redeem-result" class="info-banner redeem-result" aria-labelledby="redeem-result-title" hidden>
+        <div>
+          <h2 id="redeem-result-title">Early Access activated</h2>
+          <p>Sign in to your installed desktop app with the account shown above. If the app is already open, sign out and sign back in to refresh your access.</p>
+          <code id="redeem-result-key"></code>
+        </div>
+        <button id="redeem-copy" class="btn-secondary" type="button">Copy key</button>
+      </section>
+    </section>
+    <noscript><p>Enable JavaScript to sign in and redeem a key.</p></noscript>
+  </main>
+</body>
+</html>
