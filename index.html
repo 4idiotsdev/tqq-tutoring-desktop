@@ -70,7 +70,7 @@
                 <span class="os-badge" hidden>Recommended</span>
               </div>
               <p class="os-desc">
-                Hides the app’s files in <code>Program Files (x86)</code> by default, creates Desktop and Start Menu shortcuts, and registers the app in Windows Settings.
+                Creates Desktop and Start Menu shortcuts and registers the app in Windows Settings.
               </p>
               <div class="os-actions">
                 <a class="btn-primary" data-asset="The-Quintessential-Tutors-Setup-Windows.exe" aria-disabled="true">
@@ -120,7 +120,7 @@
                 <span class="os-badge" hidden>Recommended</span>
               </div>
               <p class="os-desc">
-                Installs runtime files cleanly under <code>/opt/the-quintessential-tutors</code>, registers hicolor app icons and a native <code>.desktop</code> launcher, and includes a CLI command.
+                Registers app icons and a native launcher and includes a command-line entry point.
               </p>
               <div class="os-actions os-actions-dual">
                 <a class="btn-primary" aria-disabled="true">
@@ -378,7 +378,7 @@
             <h3>Windows <span lang="ja">ウィンドウズ</span></h3>
             <ol>
               <li>Run <code>The-Quintessential-Tutors-Setup-Windows.exe</code>.</li>
-              <li>Keep the default location for a new install. Setup hides <code>C:\Program Files (x86)\The Quintessential Tutors</code>.</li>
+              <li>Follow the setup prompts. Run the latest installer to update an existing Windows installation.</li>
               <li>When setup finishes, open the app from its <strong>Desktop</strong> or <strong>Start Menu</strong> shortcut. Find it under <strong>Settings → Apps → Installed apps</strong> to uninstall it.</li>
             </ol>
             <p class="guide-note">Requires Windows 10/11 (64-bit) with Microsoft Edge WebView2 (pre-installed on Windows 11). Bundled FFmpeg &amp; yt-dlp included.</p>
@@ -401,7 +401,7 @@
               <li><strong>Other distros:</strong> run <code>chmod +x The-Quintessential-Tutors-Linux-*.run &amp;&amp; ./The-Quintessential-Tutors-Linux-*.run</code>.</li>
               <li>Launch <strong>The Quintessential Tutors</strong> from your app launcher or run <code>the-quintessential-tutors</code> in a terminal.</li>
             </ol>
-            <p class="guide-note">Internal files are kept under <code>/opt/the-quintessential-tutors</code> (or <code>~/.local/opt</code> for non-root installs). Requires GTK3 &amp; WebKit2GTK.</p>
+            <p class="guide-note">Requires GTK3 &amp; WebKit2GTK.</p>
           </article>
         </div>
 
@@ -413,7 +413,7 @@
             </p>
           </div>
           <a class="editorial-link" href="#api-setup">
-            <span>Set up your API keys <span lang="ja">APIキーの設定</span></span>
+            <span>See AI setup options <span lang="ja">AIの設定</span></span>
             <span aria-hidden="true">↓</span>
           </a>
         </div>
@@ -422,19 +422,18 @@
       <section id="api-setup" class="site-wrap guide-section" aria-labelledby="api-setup-title">
         <header class="section-heading">
           <h2 id="api-setup-title">Recommended API Method <span lang="ja">推奨API設定</span></h2>
-          <p>Use keys from your own provider accounts. Enter them in the desktop app under <strong>Settings → AI</strong>.</p>
+          <p>Bundled LLM is included with Early Access. You can also connect your own providers under <strong>Settings → AI</strong>.</p>
         </header>
 
         <div class="guide-grid">
           <article class="guide-card" style="--sister-accent: var(--ichika);">
-            <h3>Groq with Bundled LLM</h3>
+            <h3>Bundled LLM</h3>
             <ol>
-              <li>Sign in to <a href="https://console.groq.com/keys">GroqCloud API Keys</a>, choose <strong>Create API Key</strong>, and copy the key.</li>
+              <li>Sign in to your TQT account and activate Early Access.</li>
               <li>In the app, open <strong>Settings → AI</strong> and set <strong>Provider</strong> to <strong>Bundled LLM</strong>.</li>
-              <li>Paste the Groq key into <strong>API key</strong>, select <strong>Save key</strong>, and look for <strong>API key saved.</strong></li>
               <li>Open <strong>Study &amp; Chat</strong> and send a short study question to test the setup.</li>
             </ol>
-            <p class="guide-note">Bundled LLM selects the chat and image models for you and supports Focus Mode. Groq requests go through the app’s Groq relay.</p>
+            <p class="guide-note">Bundled LLM handles chat, photos, and speech recognition through the Groq relay. Your TQT account provides access automatically.</p>
           </article>
 
           <article class="guide-card" style="--sister-accent: var(--miku);">
@@ -452,7 +451,7 @@
             <h3>Groq for chat and NVIDIA for photos</h3>
             <ol>
               <li>Save the NVIDIA key with <strong>NVIDIA NIM</strong> selected as described above.</li>
-              <li>Change <strong>Provider</strong> to <strong>Groq</strong> and save your Groq key under that provider. <strong>Bundled LLM</strong> and <strong>Groq</strong> store their keys separately.</li>
+              <li>Change <strong>Provider</strong> to <strong>Groq</strong> and save a key from your own Groq account.</li>
               <li>Pick your Groq <strong>Chat model</strong>. Set <strong>Photo &amp; OCR provider</strong> to <strong>NVIDIA NIM</strong> and select <strong>Nemotron 3 Nano Omni</strong> under <strong>Photo &amp; OCR model</strong>.</li>
             </ol>
             <p class="guide-note">Text chat uses Groq. Photos and scans are sent to NVIDIA. Keep your keys out of chats, screenshots, and public posts.</p>

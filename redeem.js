@@ -1,7 +1,7 @@
 (() => {
   const project = 'https://fduumufziwhrmfegpqzw.supabase.co';
-  const publicKey = document.querySelector('meta[name="tqq-auth-key"]').content;
-  const verifierKey = 'tqq-early-access-pkce';
+  const publicKey = document.querySelector('meta[name="tqt-auth-key"]').content;
+  const verifierKey = 'tqt-early-access-pkce';
   const loginBox = document.getElementById('redeem-sign-in');
   const loginForm = document.getElementById('redeem-login');
   const keyForm = document.getElementById('redeem-key-form');
@@ -21,7 +21,7 @@
     accessToken = session?.access_token;
     loginBox.hidden = Boolean(accessToken);
     accountBox.hidden = !accessToken;
-    document.getElementById('redeem-email').textContent = session?.user?.email || 'your TQQ account';
+    document.getElementById('redeem-email').textContent = session?.user?.email || 'your TQT account';
     result.hidden = true;
     output.textContent = '';
     keyForm.reset();
@@ -43,7 +43,7 @@
     const data = response.status === 204 ? {} : await response.json().catch(() => ({}));
     if (response.ok) return data;
     const messages = {
-      invalid_credentials: 'Check your TQQ email and password. If you use GitHub in the app, continue with GitHub here.',
+      invalid_credentials: 'Check your TQT email and password. If you use GitHub in the app, continue with GitHub here.',
       email_not_confirmed: 'Confirm your email before signing in. You can request a confirmation email from the desktop app.',
     };
     if (token && response.status === 401) {
@@ -99,7 +99,7 @@
   }
 
   async function claim(functionName, payload) {
-    if (!accessToken) throw new Error('Sign in to your TQQ account first.');
+    if (!accessToken) throw new Error('Sign in to your TQT account first.');
     result.hidden = true;
     output.textContent = '';
     const data = await request('/rest/v1/rpc/' + functionName, payload, accessToken);
