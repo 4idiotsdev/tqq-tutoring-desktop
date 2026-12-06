@@ -89,11 +89,11 @@
         }
         const details = link.querySelector('.btn-meta').textContent;
         const size = formatBytes(asset.size);
-        showInstaller(link, asset.browser_download_url, [details, size].filter(Boolean).join(' · '));
+        showInstaller(link, `${releasesUrl}/latest/download/${encodeURIComponent(asset.name)}`, [details, size].filter(Boolean).join(' · '));
       }
     } catch {
       versionEl.textContent = 'Check GitHub for the latest release';
-      for (const link of installerLinks) showInstaller(link, releasesUrl, 'Find on GitHub Releases');
+      for (const link of installerLinks) showInstaller(link, link.getAttribute('href') || releasesUrl, 'Latest Windows installer');
     }
   }
 
