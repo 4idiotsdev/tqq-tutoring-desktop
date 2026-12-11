@@ -52,28 +52,9 @@
             <h2 id="download-heading">Download the Installer <span lang="ja">インストーラーをダウンロード</span></h2>
             <p class="release-meta">
               <span class="version-pill" id="release-version" role="status">Checking release…</span>
-              <span id="release-note">Free to start — no Early Access key required · 1-click in-app updates</span>
+              <span id="release-note">Free to get started</span>
             </p>
           </div>
-
-          <!-- FMOR Model Tier Selector (packaged into Setup & switchable inside Settings -> AI) -->
-          <div class="fmor-tier-picker" role="radiogroup" aria-label="Choose Five Minds, One Reason (FMOR) version">
-            <button type="button" class="fmor-tier-btn" data-fmor-tier="lite" aria-checked="false" role="radio">
-              <span class="fmor-tier-top"><strong>FMOR L.1 Lite</strong><span class="fmor-tag free">Free</span></span>
-              <span class="fmor-tier-meta">4–6 GB RAM · ~2.65 GB installed · Fastest setup</span>
-            </button>
-            <button type="button" class="fmor-tier-btn is-selected" data-fmor-tier="balanced" aria-checked="true" role="radio">
-              <span class="fmor-tier-top"><strong>FMOR L.1</strong><span class="fmor-tag rec">Recommended · Free</span></span>
-              <span class="fmor-tier-meta">8 GB+ RAM · ~4.01 GB installed · Best balance</span>
-            </button>
-            <button type="button" class="fmor-tier-btn" data-fmor-tier="full" aria-checked="false" role="radio">
-              <span class="fmor-tier-top"><strong>FMOR L.2</strong><span class="fmor-tag pro">Early Access</span></span>
-              <span class="fmor-tier-meta">16 GB RAM · ~6.98 GB installed · Flagship engine</span>
-            </button>
-          </div>
-          <p class="fmor-picker-note" id="fmor-picker-note">
-            Selected: <strong>FMOR L.1</strong> (~4.01 GB installed). Setup automatically constructs your chosen FMOR version before finishing — and you can switch versions anytime inside <strong>Settings → AI</strong>.
-          </p>
 
           <div class="os-grid">
             <!-- Windows -->
@@ -83,17 +64,17 @@
                   <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.55 10.35 4.5v7.05H3V5.55zm8.25-1.18L21 3v8.55h-9.75V4.37zM3 12.45h7.35v7.05L3 18.45v-6zm8.25 0H21V21l-9.75-1.37v-7.18z"/></svg>
                   <div>
                     <h3>Windows</h3>
-                    <p class="os-sub">Windows 10 / 11 · 64-bit · Auto-Constructs FMOR</p>
+                    <p class="os-sub">Windows 10 / 11 · 64-bit</p>
                   </div>
                 </div>
                 <span class="os-badge" hidden>Recommended</span>
               </div>
               <p class="os-desc">
-                Constructs your chosen FMOR version during setup, creates Desktop &amp; Start Menu shortcuts, and updates in 1 click inside the app.
+                Run the installer and follow the setup prompts.
               </p>
               <div class="os-actions">
                 <a class="btn-primary" data-asset="The-Quintessential-Tutors-Setup-Windows.exe" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-Setup-Windows.exe">
-                  <span data-dl-label="windows">Download for Windows (FMOR L.1)</span>
+                  <span>Download for Windows</span>
                   <span class="btn-meta" data-size="windows">Setup .exe</span>
                 </a>
               </div>
@@ -211,7 +192,7 @@
         <header class="section-heading">
           <p class="kicker">Inside the App</p>
           <h2 id="features-title">Everything in One Study Desk <span lang="ja">学習のすべてをひとつのデスクに</span></h2>
-          <p>Click any screenshot to inspect it full-size. Every mode works smoothly with local encrypted credentials and your chosen voice &amp; display language.</p>
+          <p>Click any screenshot to view it full size.</p>
         </header>
 
         <!-- Feature 1: Two-quint Study & Chat -->
@@ -340,7 +321,7 @@
               <p class="kicker">Settings · <span lang="ja">10言語以上から選択可能</span></p>
               <h3>10+ Selectable Languages &amp; Local Privacy</h3>
               <p>
-                Mix and match display and voice languages, adjust prosody speed and volume, customize BGM and themes, or bring your own API key (Groq, Gemini, OpenAI, DeepSeek, Mistral, OpenRouter, NVIDIA NIM, or Custom) encrypted locally on your device.
+                Choose display and voice languages, adjust speech speed and volume, and customize the music and theme.
               </p>
             </div>
           </article>
@@ -424,7 +405,7 @@
               <li>Follow the setup prompts. Run the latest installer to update an existing Windows installation.</li>
               <li>When setup finishes, open the app from its <strong>Desktop</strong> or <strong>Start Menu</strong> shortcut. Find it under <strong>Settings → Apps → Installed apps</strong> to uninstall it.</li>
             </ol>
-            <p class="guide-note">Requires Windows 10/11 (64-bit) with Microsoft Edge WebView2 (pre-installed on Windows 11). Bundled FFmpeg &amp; yt-dlp included.</p>
+            <p class="guide-note">Requires 64-bit Windows 10 or 11 and Microsoft Edge WebView2.</p>
           </article>
 
           <article class="guide-card" style="--sister-accent: var(--nino);">
@@ -434,7 +415,6 @@
               <li>Open the disk image and follow the setup instructions.</li>
               <li>Launch from Spotlight or Launchpad. If macOS shows a first-launch warning, see <a href="https://support.apple.com/en-us/102445">Apple’s guidance for opening downloaded apps</a>.</li>
             </ol>
-            <p class="guide-note">Profile data &amp; study history are stored privately in <code>~/Library/Application Support/The Quintessential Tutors</code>.</p>
           </article>
 
           <article class="guide-card" style="--sister-accent: var(--miku);">
@@ -451,7 +431,7 @@
             <ol>
               <li>Download <code>The-Quintessential-Tutors-Android-universal.apk</code> onto your device.</li>
               <li>Open the file and allow <strong>Install unknown apps</strong> for your browser or file manager if prompted.</li>
-              <li>Sign in with your TQT account or add your own AI key under <strong>Settings → AI</strong>.</li>
+              <li>Open the app and sign in with your TQT account.</li>
             </ol>
             <p class="guide-note">Requires Android 10+. Local MP4 explainer rendering remains Desktop-only.</p>
           </article>
@@ -459,9 +439,9 @@
 
         <div class="info-banner">
           <div>
-            <h3>Accounts, Privacy &amp; API Keys <span lang="ja">アカウントとプライバシー</span></h3>
+            <h3>Signing in <span lang="ja">アカウントとプライバシー</span></h3>
             <p>
-              Sign in with email or GitHub. The desktop app stores your study progress, flashcards, uploaded profile pictures, and saved AI keys on your device.
+              Sign in with email or GitHub to start using the app.
             </p>
           </div>
           <a class="editorial-link" href="#api-setup">
@@ -474,18 +454,17 @@
       <section id="api-setup" class="site-wrap guide-section" aria-labelledby="api-setup-title">
         <header class="section-heading">
           <h2 id="api-setup-title">Recommended AI Setup <span lang="ja">推奨AI設定</span></h2>
-          <p><strong>Five Minds, One Reason (FMOR)</strong> and <strong>Five Halves of a Note</strong> are included free out of the box with zero wait times and live token streaming. Connect your own API key anytime in <strong>Settings → AI</strong>.</p>
+          <p>Local FMOR and core Notes are included. AI settings are available under <strong>Settings → AI</strong>.</p>
         </header>
 
         <div class="guide-grid">
           <article class="guide-card" style="--sister-accent: var(--ichika);">
             <h3>Five Minds, One Reason (FMOR)</h3>
             <ol>
-              <li>Choose <strong>FMOR L.1 Lite</strong> (2.65 GB), <strong>FMOR L.1</strong> (4.01 GB), or <strong>FMOR L.2</strong> (6.98 GB · Early Access key) during setup.</li>
-              <li>Setup constructs &amp; verifies your personal local <code>llama-server</code> engine automatically with live token streaming and zero wait times.</li>
-              <li>Switch or construct additional FMOR versions anytime under <strong>Settings → AI</strong>.</li>
+              <li>On Windows, choose <strong>FMOR L.1 Lite</strong> (2.65 GB) or <strong>FMOR L.1</strong> (4.01 GB) during setup.</li>
+              <li><strong>FMOR L.2</strong> (6.98 GB) requires an Early Access key.</li>
+              <li>Manage local models under <strong>Settings → AI</strong>.</li>
             </ol>
-            <p class="guide-note">Runs locally on Vulkan/Metal with Flash Attention, 8-bit KV cache, and automatic CPU-safe recovery, keeping total disk usage at or under 7.1 GB.</p>
           </article>
 
           <article class="guide-card" style="--sister-accent: var(--yotsuba);">
