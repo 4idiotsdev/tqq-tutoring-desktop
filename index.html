@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>The Quintessential Tutors — Desktop Installer (Windows, macOS, Linux)</title>
-  <meta name="description" content="Download The Quintessential Tutors desktop app for Windows, macOS, and Linux. Study, read, practice languages, drill global exams, and chat with the five sisters locally on your computer.">
+  <title>The Quintessential Tutors — Installers (Windows, macOS, Linux, Android)</title>
+  <meta name="description" content="Download The Quintessential Tutors for Windows, macOS, Linux, and Android. Study, read, practice languages, drill global exams, and chat with the five sisters locally with Five Minds, One Reason.">
   <link rel="icon" type="image/png" href="assets/app-icon.png">
   <link rel="stylesheet" href="styles.css">
 </head>
@@ -21,7 +21,7 @@
         <a href="#features">Features</a>
         <a href="#tutors">Tutors</a>
         <a href="#install-guide">Install Guide</a>
-        <a href="#api-setup">API Setup</a>
+        <a href="#api-setup">AI Setup</a>
         <a href="#github-release" id="nav-releases-link">Releases ↗</a>
       </nav>
     </div>
@@ -52,9 +52,28 @@
             <h2 id="download-heading">Download the Installer <span lang="ja">インストーラーをダウンロード</span></h2>
             <p class="release-meta">
               <span class="version-pill" id="release-version" role="status">Checking release…</span>
-              <span id="release-note">Full release shortly after Early Access</span>
+              <span id="release-note">Free to start — no Early Access key required · 1-click in-app updates</span>
             </p>
           </div>
+
+          <!-- FMOR Model Tier Selector (packaged into Setup & switchable inside Settings -> AI) -->
+          <div class="fmor-tier-picker" role="radiogroup" aria-label="Choose Five Minds, One Reason (FMOR) version">
+            <button type="button" class="fmor-tier-btn" data-fmor-tier="lite" aria-checked="false" role="radio">
+              <span class="fmor-tier-top"><strong>FMOR L.1 Lite</strong><span class="fmor-tag free">Free</span></span>
+              <span class="fmor-tier-meta">4–6 GB RAM · ~2.65 GB installed · Fastest setup</span>
+            </button>
+            <button type="button" class="fmor-tier-btn is-selected" data-fmor-tier="balanced" aria-checked="true" role="radio">
+              <span class="fmor-tier-top"><strong>FMOR L.1</strong><span class="fmor-tag rec">Recommended · Free</span></span>
+              <span class="fmor-tier-meta">8 GB+ RAM · ~4.01 GB installed · Best balance</span>
+            </button>
+            <button type="button" class="fmor-tier-btn" data-fmor-tier="full" aria-checked="false" role="radio">
+              <span class="fmor-tier-top"><strong>FMOR L.2</strong><span class="fmor-tag pro">Early Access</span></span>
+              <span class="fmor-tier-meta">16 GB RAM · ~6.98 GB installed · Flagship engine</span>
+            </button>
+          </div>
+          <p class="fmor-picker-note" id="fmor-picker-note">
+            Selected: <strong>FMOR L.1</strong> (~4.01 GB installed). Setup automatically constructs your chosen FMOR version before finishing — and you can switch versions anytime inside <strong>Settings → AI</strong>.
+          </p>
 
           <div class="os-grid">
             <!-- Windows -->
@@ -64,17 +83,17 @@
                   <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.55 10.35 4.5v7.05H3V5.55zm8.25-1.18L21 3v8.55h-9.75V4.37zM3 12.45h7.35v7.05L3 18.45v-6zm8.25 0H21V21l-9.75-1.37v-7.18z"/></svg>
                   <div>
                     <h3>Windows</h3>
-                    <p class="os-sub">Windows 10 / 11 · 64-bit</p>
+                    <p class="os-sub">Windows 10 / 11 · 64-bit · Auto-Constructs FMOR</p>
                   </div>
                 </div>
                 <span class="os-badge" hidden>Recommended</span>
               </div>
               <p class="os-desc">
-                Creates Desktop and Start Menu shortcuts and registers the app in Windows Settings.
+                Constructs your chosen FMOR version during setup, creates Desktop &amp; Start Menu shortcuts, and updates in 1 click inside the app.
               </p>
               <div class="os-actions">
                 <a class="btn-primary" data-asset="The-Quintessential-Tutors-Setup-Windows.exe" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-Setup-Windows.exe">
-                  <span>Download for Windows</span>
+                  <span data-dl-label="windows">Download for Windows (FMOR L.1)</span>
                   <span class="btn-meta" data-size="windows">Setup .exe</span>
                 </a>
               </div>
@@ -96,13 +115,13 @@
                 Native macOS app packaged as a disk image with Dock and Spotlight support.
               </p>
               <div class="os-actions os-actions-dual">
-                <a class="btn-primary" aria-disabled="true">
+                <a class="btn-primary" data-asset="The-Quintessential-Tutors-macOS-arm64.dmg" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-macOS-arm64.dmg">
                   <span>Apple Silicon .dmg</span>
-                  <span class="btn-meta">Coming soon</span>
+                  <span class="btn-meta" data-size="macos-arm64">arm64 .dmg</span>
                 </a>
-                <a class="btn-secondary" aria-disabled="true">
+                <a class="btn-secondary" data-asset="The-Quintessential-Tutors-macOS-x86_64.dmg" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-macOS-x86_64.dmg">
                   <span>Intel .dmg</span>
-                  <span class="btn-meta">Coming soon</span>
+                  <span class="btn-meta" data-size="macos-x64">x86_64 .dmg</span>
                 </a>
               </div>
             </article>
@@ -123,18 +142,42 @@
                 Registers app icons and a native launcher and includes a command-line entry point.
               </p>
               <div class="os-actions os-actions-dual">
-                <a class="btn-primary" aria-disabled="true">
+                <a class="btn-primary" data-asset="The-Quintessential-Tutors-Linux-amd64.deb" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-Linux-amd64.deb">
                   <span>Debian / Ubuntu .deb</span>
-                  <span class="btn-meta">Coming soon</span>
+                  <span class="btn-meta" data-size="linux-deb">.deb package</span>
                 </a>
-                <a class="btn-secondary" aria-disabled="true">
+                <a class="btn-secondary" data-asset="The-Quintessential-Tutors-Linux-amd64.run" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-Linux-amd64.run">
                   <span>Self-extracting .run</span>
-                  <span class="btn-meta">Coming soon</span>
+                  <span class="btn-meta" data-size="linux-run">Universal .run</span>
+                </a>
+              </div>
+            </article>
+
+            <!-- Android -->
+            <article class="os-card" data-os="android" style="--sister-accent: var(--yotsuba);">
+              <div class="os-card-top">
+                <div class="os-title-row">
+                  <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48 19.44 6.3a.63.63 0 0 0-.23-.86.63.63 0 0 0-.86.23l-1.88 3.25a11.4 11.4 0 0 0-8.94 0L5.65 5.67a.63.63 0 0 0-.86-.23.63.63 0 0 0-.23.86L6.4 9.48A10.78 10.78 0 0 0 1 18.5h22a10.78 10.78 0 0 0-5.4-9.02zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+                  <div>
+                    <h3>Android</h3>
+                    <p class="os-sub">Android 10+ · Universal APK</p>
+                  </div>
+                </div>
+                <span class="os-badge" hidden>Recommended</span>
+              </div>
+              <p class="os-desc">
+                Study &amp; Chat, Read &amp; Chat, Call &amp; Chat, Exam Drill, and Language Class on Android phones and tablets.
+              </p>
+              <div class="os-actions">
+                <a class="btn-primary" data-asset="The-Quintessential-Tutors-Android-universal.apk" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-Android-universal.apk">
+                  <span>Download for Android</span>
+                  <span class="btn-meta" data-size="android">Universal .apk</span>
                 </a>
               </div>
             </article>
           </div>
 
+          <p class="guide-note"><a href="pro.html">FMOR Cloud and FMOR Pro</a> are coming soon. Local FMOR and core Notes are available in this release.</p>
           <div class="download-footnote" id="github-release">
             <a id="all-releases-link" class="editorial-link" href="#install-guide" rel="noopener noreferrer">
               <span>Browse all releases on GitHub <span lang="ja">GitHubリリースを見る</span></span>
@@ -403,6 +446,15 @@
             </ol>
             <p class="guide-note">Requires GTK3 &amp; WebKit2GTK.</p>
           </article>
+          <article class="guide-card" style="--sister-accent: var(--yotsuba);">
+            <h3>Android <span lang="ja">アンドロイド</span></h3>
+            <ol>
+              <li>Download <code>The-Quintessential-Tutors-Android-universal.apk</code> onto your device.</li>
+              <li>Open the file and allow <strong>Install unknown apps</strong> for your browser or file manager if prompted.</li>
+              <li>Sign in with your TQT account or add your own AI key under <strong>Settings → AI</strong>.</li>
+            </ol>
+            <p class="guide-note">Requires Android 10+. Local MP4 explainer rendering remains Desktop-only.</p>
+          </article>
         </div>
 
         <div class="info-banner">
@@ -421,19 +473,29 @@
 
       <section id="api-setup" class="site-wrap guide-section" aria-labelledby="api-setup-title">
         <header class="section-heading">
-          <h2 id="api-setup-title">Recommended API Method <span lang="ja">推奨API設定</span></h2>
-          <p>Bundled LLM is included with Early Access. You can also connect your own providers under <strong>Settings → AI</strong>.</p>
+          <h2 id="api-setup-title">Recommended AI Setup <span lang="ja">推奨AI設定</span></h2>
+          <p><strong>Five Minds, One Reason (FMOR)</strong> and <strong>Five Halves of a Note</strong> are included free out of the box with zero wait times and live token streaming. Connect your own API key anytime in <strong>Settings → AI</strong>.</p>
         </header>
 
         <div class="guide-grid">
           <article class="guide-card" style="--sister-accent: var(--ichika);">
-            <h3>Bundled LLM</h3>
+            <h3>Five Minds, One Reason (FMOR)</h3>
             <ol>
-              <li>Sign in to your TQT account and activate Early Access.</li>
-              <li>In the app, open <strong>Settings → AI</strong> and set <strong>Provider</strong> to <strong>Bundled LLM</strong>.</li>
-              <li>Open <strong>Study &amp; Chat</strong> and send a short study question to test the setup.</li>
+              <li>Choose <strong>FMOR L.1 Lite</strong> (2.65 GB), <strong>FMOR L.1</strong> (4.01 GB), or <strong>FMOR L.2</strong> (6.98 GB · Early Access key) during setup.</li>
+              <li>Setup constructs &amp; verifies your personal local <code>llama-server</code> engine automatically with live token streaming and zero wait times.</li>
+              <li>Switch or construct additional FMOR versions anytime under <strong>Settings → AI</strong>.</li>
             </ol>
-            <p class="guide-note">Your TQT account includes chat, image questions, microphone and video transcription, and tutor narration. Select Bundled LLM to use the included AI service.</p>
+            <p class="guide-note">Runs locally on Vulkan/Metal with Flash Attention, 8-bit KV cache, and automatic CPU-safe recovery, keeping total disk usage at or under 7.1 GB.</p>
+          </article>
+
+          <article class="guide-card" style="--sister-accent: var(--yotsuba);">
+            <h3>Five Halves of a Note</h3>
+            <ol>
+              <li>Included free in <strong>v1.0.4.2</strong> — open directly from the Main Menu with no subscription required.</li>
+              <li>Build connected study vaults with live KaTeX math, <code>[[wiki-links]]</code>, a 2D Knowledge Graph, Study Kanban Board, and Pomodoro timer.</li>
+              <li>Stream instant AI Co-Pilot notes from FMOR and convert any page into Flashcards, an Explainer Video, or an Exam Drill in one click.</li>
+            </ol>
+            <p class="guide-note">All notes stay local-first on your device with one-click Markdown (<code>.md</code>) and Vault (<code>.json</code>) export.</p>
           </article>
 
           <article class="guide-card" style="--sister-accent: var(--miku);">

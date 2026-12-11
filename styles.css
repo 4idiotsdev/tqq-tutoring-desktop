@@ -241,7 +241,7 @@ section, .download-deck { scroll-margin-top: 76px; }
 
 .os-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: clamp(14px, 2vw, 22px);
 }
 .os-card {
@@ -776,4 +776,54 @@ section, .download-deck { scroll-margin-top: 76px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+
+/* FMOR Website Tier Selector */
+.fmor-tier-picker {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 18px 0 10px;
+}
+@media (max-width: 720px) {
+  .fmor-tier-picker { grid-template-columns: 1fr; }
+}
+.fmor-tier-btn {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  padding: 13px 15px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
+  background: var(--paper-card);
+  color: var(--ink);
+  cursor: pointer;
+  font-family: var(--sans);
+  transition: border-color .18s ease, box-shadow .18s ease, transform .15s ease;
+}
+.fmor-tier-btn:hover { border-color: var(--rose); transform: translateY(-1px); }
+.fmor-tier-btn.is-selected {
+  border-color: var(--rose);
+  background: var(--paper-warm);
+  box-shadow: 0 6px 20px rgba(137, 69, 97, 0.14);
+}
+.fmor-tier-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14.5px; }
+.fmor-tier-meta { font-size: 12px; color: var(--soft); }
+.fmor-tag {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+.fmor-tag.free { background: #e8f4ea; color: #266033; }
+.fmor-tag.rec { background: #f5e2ea; color: var(--rose-deep); }
+.fmor-tag.pro { background: #fbf0d9; color: #875b12; }
+.fmor-picker-note {
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--soft);
+  margin: 0 0 18px;
 }
