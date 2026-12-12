@@ -3,62 +3,70 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fcf9f2">
   <title>The Quintessential Tutors — Installers (Windows, macOS, Linux, Android)</title>
-  <meta name="description" content="Download The Quintessential Tutors for Windows, macOS, Linux, and Android. Study, read, practice languages, drill global exams, and chat with the five sisters locally with Five Minds, One Reason.">
-  <link rel="icon" type="image/png" href="assets/app-icon.png">
-  <link rel="stylesheet" href="styles.css">
+  <meta name="description" content="Watch the release trailer and download The Quintessential Tutors for Windows, macOS, Linux, and Android.">
+  <link rel="icon" href="assets/app-icon.png">
+  <link rel="preload" as="image" href="assets/public-release/poster.webp">
+  <link rel="stylesheet" href="assets/installer.css">
+  <script src="app.js?v=release-film" defer></script>
 </head>
-<body class="tqq-install">
+<body>
+  <a class="skip-link" href="#download">Skip to downloads</a>
   <header class="site-nav">
-    <div class="site-wrap site-nav-inner">
-      <a href="#top" class="site-brand">
-        <img src="assets/app-icon.png" alt="" width="30" height="30">
-        <span>The Quintessential Tutors</span>
-      </a>
-      <nav aria-label="Page sections">
-        <a href="#download">Download</a>
-        <a href="redeem.html">Redeem key</a>
-        <a href="#features">Features</a>
-        <a href="#tutors">Tutors</a>
-        <a href="#install-guide">Install Guide</a>
-        <a href="#api-setup">AI Setup</a>
-        <a href="#github-release" id="nav-releases-link">Releases ↗</a>
+    <div class="site-wrap nav-inner">
+
+      <nav class="nav-links" aria-label="Page sections">
+        <a href="#trailer">Trailer</a><a href="#features">Features</a><a href="#credits">Credits</a><a href="#install-guide">Install Guide</a>
       </nav>
+      <a class="nav-download" href="#download">Get the app <span aria-hidden="true">↓</span></a>
     </div>
   </header>
-
   <main id="top">
-    <!-- Hero: Hook title artwork + straight-up Windows / macOS / Linux downloads -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="site-wrap hero-inner">
-        <p class="kicker">Desktop Edition · <span lang="ja">五等分の家庭教師</span></p>
-        <h1 id="hero-title">
-          The Quintessential Tutors
-          <span lang="ja">五つの視点、ひとつの学びの場。</span>
-        </h1>
-        <p class="hero-lead">
-          An interactive desktop study companion with dual-tutor dialogue, Reading Desk, voice calls, language classes, a global exam library, and explainer videos.
-        </p>
-
-        <figure class="hook-frame">
-          <button type="button" class="shot-trigger" data-full="assets/screenshots/hook-title.jpg" data-caption="The Quintessential Tutors · Desktop Edition">
-            <img src="assets/screenshots/hook-title.jpg" alt="The Quintessential Tutors — 五等分の家庭教師 Desktop Edition featuring all five Nakano sisters" width="1280" height="720" fetchpriority="high">
-          </button>
-        </figure>
-
-        <!-- Direct Capri-style OS download row -->
-        <div id="download" class="download-deck" aria-labelledby="download-heading">
-          <div class="download-head">
-            <h2 id="download-heading">Download the Installer <span lang="ja">インストーラーをダウンロード</span></h2>
-            <p class="release-meta">
-              <span class="version-pill" id="release-version" role="status">Checking release…</span>
-              <span id="release-note">Free to get started</span>
-            </p>
+      <div class="hero-rings" aria-hidden="true"></div>
+      <div class="site-wrap hero-layout" data-assemble>
+        <div class="hero-copy build-piece">
+          <p class="release-label"><i aria-hidden="true"></i> Public release <span lang="ja">正式リリース</span></p>
+          <h1 id="hero-title"><img class="hero-wordmark" src="assets/logo.png" width="635" height="388" alt="The Quintessential Tutors"></h1>
+          <p class="hero-japanese" lang="ja">五等分の家庭教師</p>
+          <p class="hero-edition">Desktop Edition · <span lang="ja">五つの視点、ひとつの学びの場。</span></p>
+          <p class="hero-lead">An interactive desktop study companion with dual-tutor dialogue, Reading Desk, voice calls, language classes, a global exam library, and explainer videos.</p>
+          <p class="hero-translation translated" lang="ja">二人のチューターとの対話、読書デスク、通話、語学クラス、世界の試験ライブラリー、解説動画を備えたデスクトップ学習アプリです。</p>
+          <a class="hero-download" href="#download">Download the app <span aria-hidden="true">↓</span></a>
+        </div>
+        <figure id="trailer" class="trailer-card build-piece" aria-labelledby="trailer-caption">
+          <div class="trailer-screen">
+            <video id="release-trailer" width="1920" height="1080" controls playsinline preload="none" data-trailer-prefix="assets/public-release/trailer-part-" data-trailer-parts="20"
+                   poster="assets/public-release/poster.webp" aria-label="Public release trailer, with Japanese dialogue">
+              <track kind="captions" src="assets/public-release/captions-en.vtt" srclang="en" label="English">
+              Your browser does not support video playback.
+            </video>
+            <button type="button" class="trailer-play" id="trailer-play" hidden aria-label="Play release trailer">
+              <span class="play-icon" aria-hidden="true"></span>
+            </button>
           </div>
+          <figcaption id="trailer-caption">
+            <span>Public release trailer <span lang="ja">正式リリース映像</span></span><span class="trailer-time">0:46</span>
+          </figcaption>
+          <p id="trailer-status" class="trailer-status" role="status"></p>
+          <noscript><p class="trailer-status">Enable JavaScript to play the trailer.</p></noscript>
+        </figure>
+      </div>
+    </section>
+    <section id="download" class="download-section" aria-labelledby="download-heading">
+      <div class="site-wrap download-deck">
+        <header class="download-head" data-assemble>
+          <h2 id="download-heading">Download the Installer <span lang="ja">インストーラーをダウンロード</span></h2>
+          <div class="release-meta">
+            <span class="release-version" id="release-version" role="status">Latest release</span><span id="release-note">Free to get started</span>
+            <a href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases" id="nav-releases-link">Release history <span aria-hidden="true">↗</span></a>
+          </div>
+        </header>
 
-          <div class="os-grid">
+          <div class="os-grid" data-assemble>
             <!-- Windows -->
-            <article class="os-card" data-os="windows" style="--sister-accent: var(--ichika);">
+            <article class="os-card build-piece" data-os="windows" style="--sister-accent: var(--ichika);">
               <div class="os-card-top">
                 <div class="os-title-row">
                   <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M3 5.55 10.35 4.5v7.05H3V5.55zm8.25-1.18L21 3v8.55h-9.75V4.37zM3 12.45h7.35v7.05L3 18.45v-6zm8.25 0H21V21l-9.75-1.37v-7.18z"/></svg>
@@ -70,7 +78,7 @@
                 <span class="os-badge" hidden>Recommended</span>
               </div>
               <p class="os-desc">
-                Run the installer and follow the setup prompts.
+                Run the installer and follow the setup prompts. <span lang="ja">画面の案内に従ってインストールしてください。</span>
               </p>
               <div class="os-actions">
                 <a class="btn-primary" data-asset="The-Quintessential-Tutors-Setup-Windows.exe" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-Setup-Windows.exe">
@@ -81,7 +89,7 @@
             </article>
 
             <!-- macOS -->
-            <article class="os-card" data-os="macos" style="--sister-accent: var(--nino);">
+            <article class="os-card build-piece" data-os="macos" style="--sister-accent: var(--nino);">
               <div class="os-card-top">
                 <div class="os-title-row">
                   <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.37 12.68c-.02-2.1 1.72-3.12 1.8-3.17-.98-1.44-2.51-1.63-3.05-1.65-1.29-.13-2.53.76-3.18.76-.66 0-1.67-.74-2.75-.72-1.41.02-2.72.82-3.44 2.09-1.48 2.56-.38 6.35 1.05 8.43.7 1.01 1.54 2.15 2.64 2.11 1.06-.04 1.46-.68 2.74-.68 1.28 0 1.64.68 2.75.66 1.14-.02 1.86-1.03 2.55-2.05.81-1.18 1.14-2.32 1.16-2.38-.03-.01-2.25-.86-2.27-3.4zm-2.1-6.22c.58-.71.98-1.69.87-2.67-.84.03-1.87.56-2.47 1.26-.54.62-1.01 1.62-.89 2.58.94.07 1.91-.47 2.49-1.17z"/></svg>
@@ -93,7 +101,7 @@
                 <span class="os-badge" hidden>Recommended</span>
               </div>
               <p class="os-desc">
-                Native macOS app packaged as a disk image with Dock and Spotlight support.
+                Native macOS app packaged as a disk image with Dock and Spotlight support. <span lang="ja">お使いのMacに合う .dmg を選んでください。</span>
               </p>
               <div class="os-actions os-actions-dual">
                 <a class="btn-primary" data-asset="The-Quintessential-Tutors-macOS-arm64.dmg" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-macOS-arm64.dmg">
@@ -108,7 +116,7 @@
             </article>
 
             <!-- Linux -->
-            <article class="os-card" data-os="linux" style="--sister-accent: var(--miku);">
+            <article class="os-card build-piece" data-os="linux" style="--sister-accent: var(--miku);">
               <div class="os-card-top">
                 <div class="os-title-row">
                   <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.5c-2.6 0-4.3 2.1-4.3 5.1 0 1.4.2 2.6-.7 4.2-1 1.7-2 3.3-2 5 0 2.5 1.8 4.4 4.5 4.6.8.1 1.6.1 2.5.1s1.7 0 2.5-.1c2.7-.2 4.5-2.1 4.5-4.6 0-1.7-1-3.3-2-5-.9-1.6-.7-2.8-.7-4.2 0-3-1.7-5.1-4.3-5.1zm-1.6 4.7a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm3.2 0a.9.9 0 1 1 0 1.8.9.9 0 0 1 0-1.8zm-1.6 2.3c1 0 1.9.5 2.1 1.1-.6.6-1.3.9-2.1.9s-1.5-.3-2.1-.9c.2-.6 1.1-1.1 2.1-1.1zm-3.4 9.2c-.8 0-1.5-.5-1.5-1.2 0-.6.6-1.1 1.4-1.2.6-.1 1.4.3 1.7.9.2.4.1.9-.3 1.2-.3.2-.8.3-1.3.3zm6.8 0c-.5 0-1-.1-1.3-.3-.4-.3-.5-.8-.3-1.2.3-.6 1.1-1 1.7-.9.8.1 1.4.6 1.4 1.2 0 .7-.7 1.2-1.5 1.2z"/></svg>
@@ -120,7 +128,7 @@
                 <span class="os-badge" hidden>Recommended</span>
               </div>
               <p class="os-desc">
-                Registers app icons and a native launcher and includes a command-line entry point.
+                Registers app icons and a native launcher and includes a command-line entry point. <span lang="ja">お使いの環境に合うパッケージを選んでください。</span>
               </p>
               <div class="os-actions os-actions-dual">
                 <a class="btn-primary" data-asset="The-Quintessential-Tutors-Linux-amd64.deb" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-Linux-amd64.deb">
@@ -135,7 +143,7 @@
             </article>
 
             <!-- Android -->
-            <article class="os-card" data-os="android" style="--sister-accent: var(--yotsuba);">
+            <article class="os-card build-piece" data-os="android" style="--sister-accent: var(--yotsuba);">
               <div class="os-card-top">
                 <div class="os-title-row">
                   <svg class="os-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M17.6 9.48 19.44 6.3a.63.63 0 0 0-.23-.86.63.63 0 0 0-.86.23l-1.88 3.25a11.4 11.4 0 0 0-8.94 0L5.65 5.67a.63.63 0 0 0-.86-.23.63.63 0 0 0-.23.86L6.4 9.48A10.78 10.78 0 0 0 1 18.5h22a10.78 10.78 0 0 0-5.4-9.02zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
@@ -147,7 +155,7 @@
                 <span class="os-badge" hidden>Recommended</span>
               </div>
               <p class="os-desc">
-                Study &amp; Chat, Read &amp; Chat, Call &amp; Chat, Exam Drill, and Language Class on Android phones and tablets.
+                Study &amp; Chat, Read &amp; Chat, Call &amp; Chat, Exam Drill, and Language Class on Android phones and tablets. <span lang="ja">Android端末にインストールできます。</span>
               </p>
               <div class="os-actions">
                 <a class="btn-primary" data-asset="The-Quintessential-Tutors-Android-universal.apk" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/latest/download/The-Quintessential-Tutors-Android-universal.apk">
@@ -158,56 +166,51 @@
             </article>
           </div>
 
-          <p class="guide-note"><a href="pro.html">FMOR Cloud and FMOR Pro</a> are coming soon. Local FMOR and core Notes are available in this release.</p>
+
           <div class="download-footnote" id="github-release">
-            <a id="all-releases-link" class="editorial-link" href="#install-guide" rel="noopener noreferrer">
+            <p class="guide-note"><a href="pro.html">FMOR Cloud and FMOR Pro</a> are coming soon. Local FMOR and core Notes are available in this release.</p>
+            <a id="all-releases-link" class="editorial-link" href="https://github.com/4idiotsdev/tqq-tutoring-desktop/releases">
               <span>Browse all releases on GitHub <span lang="ja">GitHubリリースを見る</span></span>
               <span aria-hidden="true">↗</span>
             </a>
           </div>
-        </div>
       </div>
     </section>
-
-    <!-- Editorial Shimmer Band (matching Credits.jsx) -->
     <div class="tqq-editorial">
-      <div class="tqq-band">
-        <div class="site-wrap">
+      <section class="site-wrap workspace-intro" aria-labelledby="workspace-title" data-assemble>
+        <header class="workspace-copy build-piece">
+          <h2 id="workspace-title">Study, read, and chat with two tutors</h2>
+          <p>— built for calm, focused learning on desktop</p>
           <p lang="ja">学ぶ、読む、ふたりと話す。</p>
-          <p>Study, read, and chat with two tutors — built for calm, focused learning on desktop</p>
-        </div>
-      </div>
-
-      <!-- Full-width collage showcase -->
-      <section class="site-wrap collage-section" aria-label="Workspace overview">
-        <figure class="collage-frame">
+        </header>
+        <figure class="workspace-art build-piece">
           <button type="button" class="shot-trigger" data-full="assets/screenshots/collage-banner.jpg" data-caption="Study, read, and chat with two tutors — multi-mode desktop workspace">
-            <img src="assets/screenshots/collage-banner.jpg" alt="Collage showing guide selection, exam library, Study & Chat, and Read & Chat screens" loading="eager" decoding="sync">
+            <img src="assets/screenshots/collage-banner.jpg" alt="Collage showing guide selection, exam library, Study &amp; Chat, and Read &amp; Chat screens" loading="lazy" decoding="async">
           </button>
         </figure>
       </section>
-
-      <!-- Full Feature Descriptors using all remaining screenshots -->
       <section id="features" class="site-wrap features-section" aria-labelledby="features-title">
-        <header class="section-heading">
+        <header class="section-heading" data-assemble>
+
           <p class="kicker">Inside the App</p>
           <h2 id="features-title">Everything in One Study Desk <span lang="ja">学習のすべてをひとつのデスクに</span></h2>
-          <p>Click any screenshot to view it full size.</p>
+          <p>Click any screenshot to view it full size. <span lang="ja">画面をクリックすると拡大できます。</span></p>
         </header>
 
         <!-- Feature 1: Two-quint Study & Chat -->
-        <article class="feature-spread" style="--sister-accent: var(--miku);">
-          <figure class="feature-media">
+        <article data-assemble class="feature-spread" style="--sister-accent: var(--miku);">
+          <figure class="feature-media build-piece">
             <button type="button" class="shot-trigger" data-full="assets/screenshots/two-quint-study.jpg" data-caption="Two-quint mode · Miku and Nino in Study &amp; Chat with Whiteboard and Graphing Calculator">
-              <img src="assets/screenshots/two-quint-study.jpg" alt="Study & Chat with Miku and Nino discussing the Napoleonic Wars beside the Whiteboard and Graphing Calculator tabs" loading="eager" decoding="sync">
+              <img src="assets/screenshots/two-quint-study.jpg" alt="Study & Chat with Miku and Nino discussing the Napoleonic Wars beside the Whiteboard and Graphing Calculator tabs" loading="lazy" decoding="async">
             </button>
           </figure>
-          <div class="feature-copy">
+          <div class="feature-copy build-piece">
             <p class="kicker">Study &amp; Chat · <span lang="ja">ふたりのチューター</span></p>
             <h3>Two-Quint Mode, Whiteboard &amp; Graphing Calculator</h3>
             <p>
               Study one-on-one or pair two Nakano sisters together for lively, complementary explanations. Miku lays out historical and conceptual foundations while Nino sharpens key details — all alongside a live LaTeX math Whiteboard, interactive Graphing Calculator, problem scanning, and persistent Memory.
             </p>
+            <p class="translated" lang="ja">一人または二人のチューターと会話しながら、ホワイトボードやグラフで考え方を整理できます。</p>
             <ul class="feature-points">
               <li>Solo or two-tutor sessions with synchronized character poses &amp; voice playback</li>
               <li>Interactive Whiteboard for equations plus built-in Graphing Calculator</li>
@@ -217,18 +220,19 @@
         </article>
 
         <!-- Feature 2: Read & Chat -->
-        <article class="feature-spread feature-spread-reverse" style="--sister-accent: var(--yotsuba);">
-          <figure class="feature-media">
+        <article data-assemble class="feature-spread feature-spread-reverse" style="--sister-accent: var(--yotsuba);">
+          <figure class="feature-media build-piece">
             <button type="button" class="shot-trigger" data-full="assets/screenshots/read-and-chat.jpg" data-caption="Read &amp; Chat · Polynomial functions with Ichika and Yotsuba at Your Reading Desk">
-              <img src="assets/screenshots/read-and-chat.jpg" alt="Read & Chat showing Ichika and Yotsuba explaining polynomial functions alongside Your Reading Desk page thumbnails" loading="eager" decoding="sync">
+              <img src="assets/screenshots/read-and-chat.jpg" alt="Read & Chat showing Ichika and Yotsuba explaining polynomial functions alongside Your Reading Desk page thumbnails" loading="lazy" decoding="async">
             </button>
           </figure>
-          <div class="feature-copy">
+          <div class="feature-copy build-piece">
             <p class="kicker">Read &amp; Chat · <span lang="ja">読書＆チャット</span></p>
             <h3>Your Reading Desk for PDFs, Notes &amp; Videos</h3>
             <p>
               Drop textbooks, lecture slides, PDFs, images, or study videos onto Your Reading Desk. Navigate page-by-page while your guides break down formulas in plain language, render crisp KaTeX notation in the dialogue box, and read passages aloud with auto-advance or interactive Q&amp;A.
             </p>
+            <p class="translated" lang="ja">PDFや講義資料を読み進めながら、分からない箇所を質問したり、音声で解説を聞いたりできます。</p>
             <ul class="feature-points">
               <li>Page thumbnail navigator with extracted text preview</li>
               <li>Clean visual-novel dialogue controls: Auto, History, Hide UI, and Ask</li>
@@ -238,18 +242,19 @@
         </article>
 
         <!-- Feature 3: Call & Chat -->
-        <article class="feature-spread" style="--sister-accent: var(--nino);">
-          <figure class="feature-media">
+        <article data-assemble class="feature-spread" style="--sister-accent: var(--nino);">
+          <figure class="feature-media build-piece">
             <button type="button" class="shot-trigger" data-full="assets/screenshots/call-and-chat.jpg" data-caption="Call &amp; Chat · Live voice calls and chat threads with Yotsuba and Nino">
-              <img src="assets/screenshots/call-and-chat.jpg" alt="Call & Chat showing dark-mode phone call screens with Yotsuba and Nino and live transcript bubbles" loading="eager" decoding="sync">
+              <img src="assets/screenshots/call-and-chat.jpg" alt="Call & Chat showing dark-mode phone call screens with Yotsuba and Nino and live transcript bubbles" loading="lazy" decoding="async">
             </button>
           </figure>
-          <div class="feature-copy">
+          <div class="feature-copy build-piece">
             <p class="kicker">Call &amp; Chat · <span lang="ja">通話＆チャット</span></p>
             <h3>Hands-Free Voice Calls &amp; Instant Messaging</h3>
             <p>
               Switch between live voice calls and quick text messaging whenever you want to talk through a grammar point, quiz yourself verbally, or brainstorm an essay aloud. Push-to-talk capture, mute/speaker toggles, and live transcripts keep every call effortless.
             </p>
+            <p class="translated" lang="ja">通話とテキストを切り替えて、文法の確認やアイデアの整理ができます。</p>
             <ul class="feature-points">
               <li>Dedicated Phone Call &amp; Message tabs with live captions</li>
               <li>Native microphone permission handling built into the desktop host</li>
@@ -259,18 +264,19 @@
         </article>
 
         <!-- Feature 4: Language Class -->
-        <article class="feature-spread feature-spread-reverse" style="--sister-accent: var(--itsuki);">
-          <figure class="feature-media">
+        <article data-assemble class="feature-spread feature-spread-reverse" style="--sister-accent: var(--itsuki);">
+          <figure class="feature-media build-piece">
             <button type="button" class="shot-trigger" data-full="assets/screenshots/language-class.jpg" data-caption="Language Class · Nino's interactive Japanese translation practice">
-              <img src="assets/screenshots/language-class.jpg" alt="Nino's Language Class showing a Japanese translation prompt for Goodbye with XP, hearts, and Nino's feedback" loading="eager" decoding="sync">
+              <img src="assets/screenshots/language-class.jpg" alt="Nino's Language Class showing a Japanese translation prompt for Goodbye with XP, hearts, and Nino's feedback" loading="lazy" decoding="async">
             </button>
           </figure>
-          <div class="feature-copy">
+          <div class="feature-copy build-piece">
             <p class="kicker">Language Class · <span lang="ja">語学クラス</span></p>
             <h3>Structured Lessons with Instant Character Coaching</h3>
             <p>
               Build vocabulary and sentence intuition through structured courses with XP, streaks, and hearts. Answer with clicks or full keyboard controls, hear spoken pronunciation, and click <em>“Ask why”</em> anytime to get a tailored breakdown from your guide.
             </p>
+            <p class="translated" lang="ja">語彙、翻訳、リスニングを練習し、分からない理由をチューターに質問できます。</p>
             <ul class="feature-points">
               <li>Guided translation, listening, and recall drills</li>
               <li>Instant character reactions &amp; contextual grammar explanations</li>
@@ -280,11 +286,11 @@
         </article>
 
         <!-- 3-Column Bento Row: Exam Library, Exam Drill Helper, 10+ Languages -->
-        <div class="feature-trio">
-          <article class="trio-card" style="--sister-accent: var(--ichika);">
+        <div class="feature-trio" data-assemble>
+          <article class="trio-card build-piece" style="--sister-accent: var(--ichika);">
             <figure class="trio-media">
               <button type="button" class="shot-trigger" data-full="assets/screenshots/exam-library.jpg" data-caption="Exam Library · Browse international exams from around the world">
-                <img src="assets/screenshots/exam-library.jpg" alt="Exam Library catalog listing GED, GMAT, GRE, GSAT, Gaokao, HKDSE, IB, IELTS, IGCSE, JEE Main, Kaoyan, LSAT, MCAT, NEET, and PISA" loading="eager" decoding="sync">
+                <img src="assets/screenshots/exam-library.jpg" alt="Exam Library catalog listing GED, GMAT, GRE, GSAT, Gaokao, HKDSE, IB, IELTS, IGCSE, JEE Main, Kaoyan, LSAT, MCAT, NEET, and PISA" loading="lazy" decoding="async">
               </button>
             </figure>
             <div class="trio-body">
@@ -296,10 +302,10 @@
             </div>
           </article>
 
-          <article class="trio-card" style="--sister-accent: var(--nino);">
+          <article class="trio-card build-piece" style="--sister-accent: var(--nino);">
             <figure class="trio-media">
               <button type="button" class="shot-trigger" data-full="assets/screenshots/exam-drill-helper.jpg" data-caption="Exam Drill Helper · Nino explains why the correct answer works">
-                <img src="assets/screenshots/exam-drill-helper.jpg" alt="Exam Drill Helper dialog showing selected answer vs correct answer with Nino's explanation and Listen button" loading="eager" decoding="sync">
+                <img src="assets/screenshots/exam-drill-helper.jpg" alt="Exam Drill Helper dialog showing selected answer vs correct answer with Nino's explanation and Listen button" loading="lazy" decoding="async">
               </button>
             </figure>
             <div class="trio-body">
@@ -311,10 +317,10 @@
             </div>
           </article>
 
-          <article class="trio-card" style="--sister-accent: var(--miku);">
+          <article class="trio-card build-piece" style="--sister-accent: var(--miku);">
             <figure class="trio-media">
               <button type="button" class="shot-trigger" data-full="assets/screenshots/languages-settings.jpg" data-caption="10+ Selectable Languages · Voice, display, BGM, and local AI settings">
-                <img src="assets/screenshots/languages-settings.jpg" alt="Settings dialog highlighting Voice language selector and local device storage" loading="eager" decoding="sync">
+                <img src="assets/screenshots/languages-settings.jpg" alt="Settings dialog highlighting Voice language selector and local device storage" loading="lazy" decoding="async">
               </button>
             </figure>
             <div class="trio-body">
@@ -330,16 +336,17 @@
 
       <!-- Five Tutors Strip (exact Credits.jsx voice-card visual language) -->
       <section id="tutors" class="site-wrap tutors-section" aria-labelledby="tutors-title">
-        <header class="section-heading">
+        <header class="section-heading" data-assemble>
+
           <p class="kicker">Five Perspectives</p>
           <h2 id="tutors-title">Meet Your Study Guides <span lang="ja">中野家の五つ子チューター</span></h2>
-          <p>Switch guides anytime, unlock custom outfits, or pair any two sisters together during Study &amp; Chat and Read &amp; Chat.</p>
+          <p>Switch guides anytime, unlock custom outfits, or pair any two sisters together during Study &amp; Chat and Read &amp; Chat. <span lang="ja">チューターや衣装を変え、学習や読書では二人を組み合わせられます。</span></p>
         </header>
 
-        <ul class="tutor-grid">
-          <li class="tutor-card" style="--sister-accent: var(--ichika);">
+        <ul class="tutor-grid" data-assemble>
+          <li class="tutor-card build-piece" style="--sister-accent: var(--ichika);">
             <div class="tutor-portrait">
-              <img src="assets/studio/ichika.png" alt="Ichika Nakano" style="--portrait-ratio: 1.2444;" loading="eager" decoding="sync">
+              <img src="assets/studio/ichika.png" alt="Ichika Nakano" style="--portrait-ratio: 1.2444;" loading="lazy" decoding="async">
             </div>
             <div class="tutor-info">
               <p lang="ja">中野一花</p>
@@ -347,9 +354,9 @@
               <p class="tutor-note">Warm, conversational guidance for reading, essays, and big-picture intuition.</p>
             </div>
           </li>
-          <li class="tutor-card" style="--sister-accent: var(--nino);">
+          <li class="tutor-card build-piece" style="--sister-accent: var(--nino);">
             <div class="tutor-portrait">
-              <img src="assets/studio/nino.png" alt="Nino Nakano" style="--portrait-ratio: 1.2488;" loading="eager" decoding="sync">
+              <img src="assets/studio/nino.png" alt="Nino Nakano" style="--portrait-ratio: 1.2488;" loading="lazy" decoding="async">
             </div>
             <div class="tutor-info">
               <p lang="ja">中野二乃</p>
@@ -357,9 +364,9 @@
               <p class="tutor-note">Direct, sharp exam coaching that pinpoints exact mistakes and keeps you on pace.</p>
             </div>
           </li>
-          <li class="tutor-card" style="--sister-accent: var(--miku);">
+          <li class="tutor-card build-piece" style="--sister-accent: var(--miku);">
             <div class="tutor-portrait">
-              <img src="assets/studio/miku.png" alt="Miku Nakano" style="--portrait-ratio: 1.2304;" loading="eager" decoding="sync">
+              <img src="assets/studio/miku.png" alt="Miku Nakano" style="--portrait-ratio: 1.2304;" loading="lazy" decoding="async">
             </div>
             <div class="tutor-info">
               <p lang="ja">中野三玖</p>
@@ -367,9 +374,9 @@
               <p class="tutor-note">Calm, methodical explanations ideal for history, structured notes, and careful review.</p>
             </div>
           </li>
-          <li class="tutor-card" style="--sister-accent: var(--yotsuba);">
+          <li class="tutor-card build-piece" style="--sister-accent: var(--yotsuba);">
             <div class="tutor-portrait">
-              <img src="assets/studio/yotsuba.png" alt="Yotsuba Nakano" style="--portrait-ratio: 1.3221;" loading="eager" decoding="sync">
+              <img src="assets/studio/yotsuba.png" alt="Yotsuba Nakano" style="--portrait-ratio: 1.3221;" loading="lazy" decoding="async">
             </div>
             <div class="tutor-info">
               <p lang="ja">中野四葉</p>
@@ -377,9 +384,9 @@
               <p class="tutor-note">Energetic encouragement that keeps daily streaks, flashcards, and drills fun.</p>
             </div>
           </li>
-          <li class="tutor-card" style="--sister-accent: var(--itsuki);">
+          <li class="tutor-card build-piece" style="--sister-accent: var(--itsuki);">
             <div class="tutor-portrait">
-              <img src="assets/studio/itsuki.png" alt="Itsuki Nakano" style="--portrait-ratio: 1.3318;" loading="eager" decoding="sync">
+              <img src="assets/studio/itsuki.png" alt="Itsuki Nakano" style="--portrait-ratio: 1.3318;" loading="lazy" decoding="async">
             </div>
             <div class="tutor-info">
               <p lang="ja">中野五月</p>
@@ -392,7 +399,8 @@
 
       <!-- Platform Installation & Requirements Guide -->
       <section id="install-guide" class="site-wrap guide-section" aria-labelledby="guide-title">
-        <header class="section-heading">
+        <header class="section-heading" data-assemble>
+
           <p class="kicker">Installation &amp; Setup</p>
           <h2 id="guide-title">How Each Platform Installer Works <span lang="ja">各OSでのインストール手順</span></h2>
         </header>
@@ -406,6 +414,7 @@
               <li>When setup finishes, open the app from its <strong>Desktop</strong> or <strong>Start Menu</strong> shortcut. Find it under <strong>Settings → Apps → Installed apps</strong> to uninstall it.</li>
             </ol>
             <p class="guide-note">Requires 64-bit Windows 10 or 11 and Microsoft Edge WebView2.</p>
+            <p class="translated" lang="ja">インストール後、スタートメニューまたはデスクトップから開いてください。</p>
           </article>
 
           <article class="guide-card" style="--sister-accent: var(--nino);">
@@ -415,6 +424,7 @@
               <li>Open the disk image and follow the setup instructions.</li>
               <li>Launch from Spotlight or Launchpad. If macOS shows a first-launch warning, see <a href="https://support.apple.com/en-us/102445">Apple’s guidance for opening downloaded apps</a>.</li>
             </ol>
+            <p class="translated" lang="ja">.dmg を開き、画面の案内に従ってください。</p>
           </article>
 
           <article class="guide-card" style="--sister-accent: var(--miku);">
@@ -425,6 +435,7 @@
               <li>Launch <strong>The Quintessential Tutors</strong> from your app launcher or run <code>the-quintessential-tutors</code> in a terminal.</li>
             </ol>
             <p class="guide-note">Requires GTK3 &amp; WebKit2GTK.</p>
+            <p class="translated" lang="ja">Debian・Ubuntuは .deb を、その他の環境は .run を実行してください。</p>
           </article>
           <article class="guide-card" style="--sister-accent: var(--yotsuba);">
             <h3>Android <span lang="ja">アンドロイド</span></h3>
@@ -434,6 +445,7 @@
               <li>Open the app and sign in with your TQT account.</li>
             </ol>
             <p class="guide-note">Requires Android 10+. Local MP4 explainer rendering remains Desktop-only.</p>
+            <p class="translated" lang="ja">APKを開き、必要に応じてインストールを許可してください。</p>
           </article>
         </div>
 
@@ -441,7 +453,7 @@
           <div>
             <h3>Signing in <span lang="ja">アカウントとプライバシー</span></h3>
             <p>
-              Sign in with email or GitHub to start using the app.
+              Sign in with email or GitHub to start using the app. <span lang="ja">メールアドレスまたはGitHubでサインインできます。</span>
             </p>
           </div>
           <a class="editorial-link" href="#api-setup">
@@ -452,9 +464,9 @@
       </section>
 
       <section id="api-setup" class="site-wrap guide-section" aria-labelledby="api-setup-title">
-        <header class="section-heading">
+        <header class="section-heading" data-assemble>
           <h2 id="api-setup-title">Recommended AI Setup <span lang="ja">推奨AI設定</span></h2>
-          <p>Local FMOR and core Notes are included. AI settings are available under <strong>Settings → AI</strong>.</p>
+          <p>Local FMOR and core Notes are included. AI settings are available under <strong>Settings → AI</strong>. <span lang="ja">ローカルFMORや他のプロバイダーは「設定 → AI」から選べます。</span></p>
         </header>
 
         <div class="guide-grid">
@@ -500,30 +512,59 @@
         </div>
       </section>
 
-      <!-- Editorial Footer (matching Credits.jsx) -->
-      <footer class="site-footer site-wrap">
-        <div class="studio-mark">
-          <img src="assets/studio-logo.png" alt="4D Studios" width="84" height="84" loading="lazy">
+      <section id="credits" class="credits-section" aria-labelledby="credits-title">
+        <div class="credits-band"><p>With thanks to the creators <span lang="ja">原作と公式作品への感謝を込めて</span></p></div>
+        <div class="site-wrap credits-spread" data-assemble>
+          <div class="credits-copy build-piece">
+            <h2 id="credits-title">The original work <span lang="ja">五等分の花嫁</span></h2>
+            <div class="credits-byline">
+              <span>Original manga by <strong>Negi Haruba</strong> <span lang="ja">春場ねぎ</span></span>
+              <img src="assets/credits/kodansha.png" width="106" height="24" alt="Published by Kodansha / 講談社" loading="lazy">
+            </div>
+            <p>The <cite>Four Seasons</cite> novels are written by Hajime Asano, with original work and illustrations by Negi Haruba.</p>
+            <p class="translated" lang="ja">小説『五等分の花嫁【春夏秋冬】』は、著・あさのハジメ、原作・イラスト・春場ねぎ。</p>
+            <div class="credits-links">
+              <a href="https://kodansha.us/book/the-quintessential-quintuplets/">Read the manga in English <span aria-hidden="true">↗</span></a>
+              <a href="https://www.kodansha.co.jp/comic/products/0000023177" lang="ja">講談社の日本語版 <span aria-hidden="true">↗</span></a>
+            </div>
+          </div>
+          <div class="credits-books build-piece">
+            <a class="manga-cover" href="https://www.kodansha.co.jp/comic/products/0000023177">
+              <img src="assets/credits/original-manga.jpg" alt="The Quintessential Quintuplets — volume one" width="260" height="390" loading="lazy" decoding="async">
+              <span>Original manga <span lang="ja">原作漫画</span></span>
+            </a>
+            <div class="novel-spread">
+              <ul aria-label="Four Seasons novels">
+                <li><a href="https://www.kodansha.co.jp/comic/products/0000404799"><img src="assets/credits/seasons-1.jpg" alt="Four Seasons, volume one" width="260" height="390" loading="lazy" decoding="async"></a></li>
+                <li><a href="https://www.kodansha.co.jp/comic/products/0000409735"><img src="assets/credits/seasons-2.jpg" alt="Four Seasons, volume two" width="260" height="390" loading="lazy" decoding="async"></a></li>
+                <li><a href="https://www.kodansha.co.jp/comic/products/0000417857"><img src="assets/credits/seasons-3.jpg" alt="Four Seasons, volume three" width="260" height="390" loading="lazy" decoding="async"></a></li>
+              </ul>
+              <p>Four Seasons novels <span lang="ja">春夏秋冬</span></p>
+            </div>
+          </div>
         </div>
-        <p>Independent fan-made educational project by 4D Studios. All original character artwork, trademarks, and logos belong to their respective rights holders.</p>
-        <p lang="ja">4D Studiosによる非公式ファンメイド学習プロジェクトです。作品の画像・ロゴ・商標の権利は各権利者に帰属します。</p>
-        <p class="copyright" lang="ja">
-          ©あさのハジメ・春場ねぎ／講談社 · ©春場ねぎ・講談社／「五等分の花嫁∬」製作委員会 · ©春場ねぎ・講談社／映画「五等分の花嫁」製作委員会 · ©MAGES.
-        </p>
-        <a href="#top" class="back-top">↑ Back to top <span lang="ja">ページ上部へ</span></a>
-      </footer>
+      </section>
     </div>
+    <footer class="site-footer">
+      <div class="site-wrap footer-content">
+        <img src="assets/studio-logo.png" alt="4D Studios" width="68" height="68" loading="lazy">
+        <div>
+          <p>Independent fan-made educational project by 4D Studios. All original character artwork, trademarks, and logos belong to their respective rights holders.</p>
+          <p class="translated" lang="ja">4D Studiosによる非公式ファンメイド学習プロジェクトです。作品の画像・ロゴ・商標の権利は各権利者に帰属します。</p>
+          <p class="copyright" lang="ja">©あさのハジメ・春場ねぎ／講談社 · ©春場ねぎ・講談社／「五等分の花嫁∬」製作委員会 · ©春場ねぎ・講談社／映画「五等分の花嫁」製作委員会 · ©MAGES.</p>
+        </div>
+        <nav class="footer-links" aria-label="More links">
+          <a href="redeem.html">Redeem key</a><a href="#tutors">Tutors</a><a href="#api-setup">AI Setup</a><a href="#github-release">Releases ↗</a><a href="#top">↑ Back to top <span lang="ja">ページ上部へ</span></a>
+        </nav>
+      </div>
+    </footer>
   </main>
-
-  <!-- Full-size Screenshot Lightbox -->
   <dialog id="lightbox" class="lightbox" aria-label="Screenshot preview">
     <div class="lightbox-inner">
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">✕</button>
-      <img id="lightbox-img" src="" alt="">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">×</button>
+      <img id="lightbox-img" alt="">
       <p id="lightbox-caption"></p>
     </div>
   </dialog>
-
-  <script src="app.js" defer></script>
 </body>
 </html>
