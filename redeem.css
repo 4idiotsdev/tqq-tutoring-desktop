@@ -5,10 +5,10 @@
 .redeem-page [hidden] { display: none; }
 .redeem-page h1 { font-size: clamp(38px, 7vw, 62px); }
 .redeem-page h2 { font-size: clamp(23px, 4vw, 29px); }
-.redeem-page .section-heading p { max-width: 58ch; }
+.redeem-page .section-heading p { max-width: 58ch; margin-inline: auto; }
 .redeem-page .guide-card { --sister-accent: var(--nino); }
 .redeem-page .guide-card p { margin-top: 9px; color: var(--soft); }
-.redeem-sign-in { max-width: 480px; }
+.redeem-sign-in { max-width: 480px; margin-inline: auto; }
 .redeem-page form { display: grid; gap: 12px; margin-top: 16px; }
 .redeem-page label {
   display: grid;
