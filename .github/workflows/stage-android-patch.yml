@@ -1,0 +1,75 @@
+name: Transfer verified TQT Android patch
+on:
+  push:
+    branches: [stage-android-patch-v1.0.4.2]
+permissions:
+  contents: write
+jobs:
+  stage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: v1.0.4.2
+      APK: The-Quintessential-Tutors-Android-universal.apk
+      HANDOFF: android-patch-transfer.json
+    steps:
+      - run: |
+          umask 077
+          mkdir "$RUNNER_TEMP/tqt-transfer"
+          cd "$RUNNER_TEMP/tqt-transfer"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out private.pem 2>/dev/null
+          openssl pkey -in private.pem -pubout -out public.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tqt-upload-public-key
+          path: ${{ runner.temp }}/tqt-transfer/public.pem
+          retention-days: 1
+      - name: Receive the sealed download link
+        run: |
+          cd "$RUNNER_TEMP/tqt-transfer"
+          for attempt in $(seq 1 125); do
+            if gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern "$HANDOFF" --clobber >/dev/null 2>&1; then
+              break
+            fi
+            sleep 4
+          done
+          test -s "$HANDOFF"
+      - name: Verify the build archive and stage Android release assets
+        run: |
+          cd "$RUNNER_TEMP/tqt-transfer"
+          node <<'NODE'
+          const assert = require('node:assert/strict');
+          const fs = require('node:fs');
+          const crypto = require('node:crypto');
+          const {execFileSync} = require('node:child_process');
+          const sealed = JSON.parse(fs.readFileSync(process.env.HANDOFF, 'utf8'));
+          const bytes = s => Buffer.from(s, 'base64');
+          const key = crypto.privateDecrypt({key: fs.readFileSync('private.pem'), oaepHash:'sha256'}, bytes(sealed.key));
+          const cipher = crypto.createDecipheriv('aes-256-gcm', key, bytes(sealed.iv));
+          cipher.setAuthTag(bytes(sealed.tag));
+          const {url, digest, candidateSha256} = JSON.parse(Buffer.concat([cipher.update(bytes(sealed.data)), cipher.final()]));
+          const parsed = new URL(url);
+          assert(parsed.protocol === 'https:' && parsed.hostname.endsWith('.blob.core.windows.net'));
+          assert(/^sha256:[a-f0-9]{64}$/.test(digest));
+          assert(/^[a-f0-9]{64}$/.test(candidateSha256));
+          try {
+            execFileSync('curl', ['-fsS','--retry','2','--max-time','210','-o','artifact.zip', parsed.href], {stdio:'ignore'});
+          } catch { throw Error('Could not download the verified Actions artifact.'); }
+          const sha = path => execFileSync('sha256sum', [path], {encoding:'utf8'}).split(' ')[0];
+          assert.equal(sha('artifact.zip'), digest.slice(7));
+          const apk = process.env.APK;
+          execFileSync('unzip',['-q','artifact.zip', apk]);
+          assert.equal(sha(apk), candidateSha256);
+          const prefix = 'staged-android-' + candidateSha256.slice(0,12) + '-';
+          fs.writeFileSync('staged-prefix', prefix, 'ascii');
+          fs.renameSync(apk, prefix + apk);
+          NODE
+          gh release download "$TAG" -R "$GITHUB_REPOSITORY" --pattern SHA256SUMS.txt
+          old=03eaf5f4f620f4fd295f411178c675ba424734a405715b8b97da4a5df17fc820
+          prefix=$(cat staged-prefix)
+          candidate=$(sha256sum "${prefix}${APK}" | cut -d ' ' -f1)
+          grep -q "^${old}  ${APK}$" SHA256SUMS.txt
+          awk -v apk="$APK" -v hash="$candidate" '$2 == apk {$0 = hash "  " apk} {print}' SHA256SUMS.txt > "${prefix}SHA256SUMS.txt"
+          gh release upload "$TAG" -R "$GITHUB_REPOSITORY" "${prefix}${APK}" "${prefix}SHA256SUMS.txt"
+          sha256sum "${prefix}${APK}" "${prefix}SHA256SUMS.txt"
