@@ -1,0 +1,20 @@
+{
+  "version": "1.0.4 (Android build 10043 for v1.0.4.2)",
+  "title": "TQT v1.0.4.2 Android patch",
+  "publishedAt": "2026-12-12T12:31:13Z",
+  "highlights": [
+    "Improves setup and local inference for FMOR L.1 Lite on supported Android devices.",
+    "Allows the full Groq API key to be entered and checked before saving.",
+    "Moves Patch Notes above the main menu logo."
+  ],
+  "assets": {
+    "android-apk": {
+      "versionName": "1.0.4.2",
+      "versionCode": 10043,
+      "name": "The-Quintessential-Tutors-Android-universal.apk",
+      "url": "https://github.com/4idiotsdev/tqq-tutoring-desktop/releases/download/v1.0.4.2/The-Quintessential-Tutors-Android-universal.apk",
+      "sha256": "a11113be307d09699bb1940b01c8f0a05c0f36fd00431bbd3696865ec97ce496",
+      "bytes": 662874492
+    }
+  }
+}
